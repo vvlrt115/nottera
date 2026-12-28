@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tier. A building where every floor opens</title>
+<meta name="description" content="Spin the building, open a floor and step inside an apartment. A 3D website concept by NOTTERA studio.">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nottera">
+<meta property="og:title" content="Tier. A building where every floor opens">
+<meta property="og:description" content="Spin the building, open a floor and step inside an apartment. A 3D website concept by Nottera studio.">
+<meta property="og:url" content="https://vvlrt115.github.io/nottera/tier/">
+<meta property="og:image" content="https://vvlrt115.github.io/nottera/tier/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#7fa6c6">
+<style>
+@font-face{font-family:T;src:url(f/tenor-sans-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC;font-display:block}
+@font-face{font-family:G;src:url(f/golos-text-latin-wght-normal.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+2000-206F,U+00B2}
+:root{--t:#2a120d;--t2:#5a4138;--r:#a63a29;--pap:#f6efe6;--bg:#b4d0e4;--l:rgba(42,18,13,.22)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--t);font:400 15px/1.42 G,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:2px solid var(--r);outline-offset:3px;border-radius:3px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}#c.g{cursor:grabbing}
+header{position:fixed;z-index:4;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 22px 0;pointer-events:none}header>*{pointer-events:auto}
+header button{transition:background .4s,padding .4s,border-color .4s;border-radius:2px}.on header button,.zu header button{background:#f6efe6eb;padding:0 14px;height:44px;border-color:transparent}.on header .w,.zu header .w{font-size:21px}.w{font:400 27px/1 T;letter-spacing:.01em;height:44px}.hb{font-size:15px;height:44px;font-weight:500}
+.p{position:fixed;z-index:3;left:22px;right:78px;bottom:calc(26px + env(safe-area-inset-bottom));transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.p.o{opacity:0;transform:translateY(18px);pointer-events:none;transition-duration:.25s}
+h1{font:400 38px/1.04 T;letter-spacing:-.012em;text-wrap:balance;max-width:9.2em}.p p{color:var(--t2);margin-top:12px;max-width:21em}
+#h{bottom:auto;top:calc(74px + env(safe-area-inset-top));right:22px}#h.o{transform:translateY(-18px)}#hint{position:fixed;z-index:3;left:22px;bottom:calc(26px + env(safe-area-inset-bottom));color:var(--t);max-width:15em;transition:opacity .4s}#hint.o{opacity:0;pointer-events:none}
+header+#h,#hint{transition:opacity .4s,transform .6s}.zu #h,.zu #hint{opacity:0;pointer-events:none}
+/* floor ruler: the building itself in profile */
+#r{position:fixed;z-index:4;right:0;top:50%;transform:translateY(-54%);width:74px;height:min(46vh,400px);touch-action:none;cursor:ns-resize;transition:opacity .4s}#r.o{opacity:0;pointer-events:none}
+#r button{position:absolute;right:20px;height:12.5%;width:54px;padding:0;display:block}#r i{position:absolute;right:0;top:50%;height:2px;width:20px;background:var(--t);opacity:.75;border-radius:1px;transition:width .35s cubic-bezier(.2,.8,.2,1),opacity .3s}#r button span{position:absolute;right:44px;top:50%;transform:translateY(-50%);font:400 24px/1 T;opacity:0;transition:opacity .3s}#r button.a i{width:36px;opacity:1}#r button.a span{opacity:1}
+/* an open floor */
+#e{right:22px}.en{display:flex;align-items:end;gap:14px;margin-bottom:14px}.en b{font:400 92px/.76 T;letter-spacing:-.03em;font-feature-settings:"lnum"}.en span{color:var(--t2);padding-bottom:2px}
+.en b sup{font-size:.24em;line-height:1;letter-spacing:0;vertical-align:top;margin-left:.1em;position:relative;top:.12em}
+.kv{display:grid;border-block:1px solid var(--l)}.kv button{display:grid;grid-template-columns:1fr auto;text-align:left;padding:13px 0;background:none;column-gap:12px;align-items:center;position:relative}.kv button+button{border-top:1px solid var(--l)}.kv b{font:400 21px/1.1 T}.kv small{display:block;font-size:14px;color:var(--t2);margin-top:3px}.kv em{font-style:normal;font-size:15px;padding:10px 16px;background:var(--r);color:#fff4ea;border-radius:2px;font-weight:500}
+.sh{position:absolute;inset:-90px -22px calc(-26px - env(safe-area-inset-bottom));z-index:-1;background:linear-gradient(#f6efe600,#f6efe6e6 34%,#f6efe6);pointer-events:none}
+/* inside */
+.ch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -22px;padding:0 22px 2px}.ch::-webkit-scrollbar{display:none}.ch button{flex:none;padding:11px 16px;border-radius:2px;background:#f6efe6cc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.ch button.a{background:var(--r);color:#fff4ea}
+#v{right:22px}#v::before{content:'';position:absolute;inset:-70px -22px calc(-26px - env(safe-area-inset-bottom));z-index:-1;background:linear-gradient(#2a120d00,#2a120d8c);pointer-events:none}#v .en2{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px;color:#fff8ef;text-shadow:0 1px 22px #2a120daa}#v b{font:400 29px/1.05 T}#v small{display:block;font-size:15px;margin-top:4px}
+#f{position:fixed;inset:0;z-index:2;background:#e9dccb;opacity:0;pointer-events:none;transition:opacity .2s}#f.s{opacity:1}
+#z{position:fixed;inset:0;z-index:9;background:linear-gradient(12deg,#dcebf4,#8dbee2);display:grid;place-items:center;transition:opacity .9s}#z.o{opacity:0;pointer-events:none}#z div{width:112px}#z u{display:block;height:7px;margin:7px 0;background:var(--r);border-radius:3px;transform:scaleX(0);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}#z p{font:400 30px/1 T;text-align:center;margin-top:26px}
+/* booking */
+#b{position:fixed;z-index:8;left:0;right:0;bottom:0;background:var(--pap);color:var(--t);padding:26px 22px calc(26px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .6s cubic-bezier(.2,.8,.2,1);visibility:hidden}#b.s{transform:none;visibility:visible}#b h2{font:400 31px/1.05 T;margin-bottom:6px;max-width:9em}#b p{color:var(--t2);margin-bottom:18px}.d{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.d button{padding:11px 0;border:1px solid #2a120d33;border-radius:2px;font-size:15px}.d button.a{background:var(--t);color:var(--pap);border-color:var(--t)}.go{width:100%;background:var(--r);color:#fff4ea;padding:16px;border-radius:2px;font-weight:500;margin-top:10px;font-size:16px}#b .x{position:absolute;right:14px;top:14px;width:44px;height:44px;font-size:26px;line-height:1}#b small{display:block;margin-top:14px;font-size:13px;color:#7a6258}
+@media(min-width:820px){#h{top:50%;transform:translateY(-58%);left:56px}#h.o{transform:translateY(-54%)}#hint{left:56px;bottom:56px}.p{left:56px;right:auto;bottom:56px;width:410px}h1{font-size:62px;max-width:7em}header{padding:30px 56px 0}#r{right:36px;height:56vh}.sh{display:none}#b{left:auto;right:36px;bottom:36px;width:430px;border-radius:3px;transform:translateY(calc(100% + 40px))}.en b{font-size:138px}#e{bottom:auto;top:50%;transform:translateY(-50%)}#e.o{transform:translateY(-46%)}#v{right:auto;width:auto;max-width:620px}#v::before{inset:-120px -200px -56px -56px;background:radial-gradient(90% 100% at 10% 100%,#2a120d8c,#2a120d00)}#v .en2{gap:40px}}
+@media(max-width:819px){#r button.a span{opacity:0}}
+@media(max-height:700px){h1{font-size:34px}.en b{font-size:72px}}
+@media(min-width:820px) and (max-height:520px){.p{width:300px}#e{width:300px}header{padding-top:18px}#hint{bottom:26px}.kv button{padding:9px 0}}
+@media(prefers-reduced-motion:reduce){.p,#z,#r i,#b{transition-duration:.01s}}
+</style></head><body>
+<canvas id="c" aria-label="A 3D building you can rotate"></canvas><div id="f"></div>
+<header><button class="w" id="lg" aria-label="Tier, show the whole building">Tier</button><button class="hb" id="hb">Book a viewing</button></header>
+<section class="p" id="h"><h1>A building where every floor opens</h1></section><p id="hint">Spin the building. Tap a floor to open it</p>
+<nav id="r" aria-label="Floors"></nav>
+<section class="p o" id="e"><div class="sh"></div><div class="en"><b id="en">5<sup>th</sup></b><span id="eo">floor<br>two apartments</span></div><div class="kv" id="kv"></div></section>
+<section class="p o" id="v"><div class="en2"><div><b id="vt"></b><small id="vs"></small></div></div><div class="ch" id="ch"></div></section>
+<section id="b" aria-label="Book a viewing"></section>
+<div id="z"><div><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u><p>Tier</p></div></div>
+<script type="module" src="app.js"></script></body></html>
