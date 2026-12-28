@@ -60,11 +60,13 @@ void main(){
     return ok = true;
   }
   function draw(o) {
-    if (!ok) return; const d = o.dpr || Math.min(1.6, devicePixelRatio || 1), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
+    if (!ok) return; const d = o.dpr || base(), w = Math.round(cv.clientWidth * d), h = Math.round(cv.clientHeight * d);
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h);
     gl.uniform2f(U.R, w, h); gl.uniform2f(U.F, o.fx ?? .5, o.fy ?? .5); gl.uniform2f(U.P, o.px || 0, o.py || 0); gl.uniform1f(U.L, o.L); gl.uniform1f(U.T, o.t); gl.uniform1f(U.dim, o.dim || 0); gl.uniform1f(U.Z, o.z || 1.03); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  // resolution the sky is drawn at: the screen's density up to 2x, held within about 2.4 megapixels
+  const base = () => { const p = devicePixelRatio || 1, a = (cv && cv.clientWidth * cv.clientHeight) || 1; return Math.max(Math.min(p, 1), Math.min(p, 2, Math.sqrt(2.4e6 / a))); };
   // where a photo point (u,v) lands on screen: same framing as in the shader
   const spot = (w, h, u, v, z = 1.03, fx = .5, fy = .5) => { const ia = 16 / 9, ra = w / h, sx = (ra > ia ? 1 : ra / ia) / z, sy = (ra > ia ? ia / ra : 1) / z, c = (x, a, b) => Math.min(b, Math.max(a, x)); return [(u - c(fx - sx / 2, 0, 1 - sx)) / sx * w, (v - c(fy - sy / 2, 0, 1 - sy)) / sy * h]; };
-  return { start, draw, spot, all: () => rest };
+  return { start, draw, spot, base, all: () => rest };
 })();
