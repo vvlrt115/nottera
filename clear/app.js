@@ -3,15 +3,18 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],cl=
 let L='en';
 const t=()=>T[L];
 // ---------- glass tooth frames ----------
-const NB=64,NV=40,wide=()=>innerWidth>=820;let kad={},papka='';
-const PK=7;window.KP=(p,o)=>{if(p!==papka)return;for(const i in o){const m=new Image;m.onload=()=>{kad[i]=m;gryaz=1};m.src='data:image/webp;base64,'+o[i]}};
-function gruz(){const p=wide()?'w':'s';if(p===papka)return;papka=p;kad={};let k=0;const next=()=>{if(p!==papka||k>=PK)return;const s=document.createElement('script');s.src=`${p}/p${k++}.js`;s.onload=()=>{s.remove();next()};s.onerror=next;document.head.append(s)};next();next()}
-function blizh(i,a,b){for(let d=0;d<b-a;d++){if(kad[i-d]&&i-d>=a)return kad[i-d];if(kad[i+d]&&i+d<b)return kad[i+d]}return null}
-function ris(c,v,oborot,sm=0){const x=c.getContext('2d'),w=c.width,h=c.height;let i=Math.floor(v),f=v-i,A,B;
- if(oborot){i=((i%NV)+NV)%NV;A=blizh(NB+i,NB,NB+NV);B=kad[NB+(i+1)%NV]}else{A=blizh(i,0,NB);B=i+1<NB?kad[i+1]:null}
+const NB=64,NV=40,wide=()=>innerWidth>=820;let kad={},pol={},papka='';
+const PK=7,vz=(p,o,kuda)=>{if(p!==papka)return;for(const i in o){const m=new Image;m.onload=()=>{kuda()[i]=m;gryaz=1};m.src='data:image/webp;base64,'+o[i]}};window.KP=(p,o)=>vz(p,o,()=>kad);window.KH=(p,o)=>vz(p,o,()=>pol); // KH: frames in between, pol[i] sits between frame i and the next one
+function gruz(){const p=wide()?'w':'s';if(p===papka)return;papka=p;kad={};pol={};let k=0;const F=[];for(const q of'ph')for(let j=0;j<PK;j++)F.push(q+j);const next=()=>{if(p!==papka||k>=F.length)return;const s=document.createElement('script');s.src=`${p}/${F[k++]}.js`;s.onload=()=>{s.remove();next()};s.onerror=next;document.head.append(s)};next();next()}
+function gotov(m){if(m&&m.decode){const n=performance.now();if(!(m._t>n-4000)){m._t=n;m.decode().catch(()=>{})}}}
+let vp=0;function blizh(i,a,b){for(let d=0;d<b-a;d++){if(kad[i-d]&&i-d>=a)return kad[i-d];if(kad[i+d]&&i+d<b)return kad[i+d]}return null}
+function ris(c,v,oborot,sm=0){const x=c.getContext('2d'),w=c.width,h=c.height;x.imageSmoothingQuality='high';let i=Math.floor(v),f=v-i,A,B,P;const na=v>=vp?1:-1;if(c===K)vp=v;
+ if(oborot){i=((i%NV)+NV)%NV;A=blizh(NB+i,NB,NB+NV);B=kad[NB+(i+1)%NV];P=A===kad[NB+i]&&pol[NB+i];for(let j=1;j<5;j++){const q=NB+(((i+na*j)%NV)+NV)%NV;gotov(kad[q]);gotov(pol[q])}}
+ else{A=blizh(i,0,NB);B=i+1<NB?kad[i+1]:null;P=A===kad[i]&&pol[i];for(let j=1;j<5;j++){const q=i+na*j;if(q>=0&&q<NB){gotov(kad[q]);gotov(pol[q])}}}
+ if(P&&B){if(f<.5){B=P;f*=2}else{A=P;f=f*2-1}}
  if(!A)return;const put=m=>{const s=Math.max(w/m.width,h/m.height)*(sm?1.12:1),W=m.width*s,H=m.height*s;x.drawImage(m,(w-W)/2,(wide()?(h-H)*.6:(h-H)*.35)+sm*h,W,H)};x.globalAlpha=1;put(A);if(B&&B!==A&&f>.02){x.globalAlpha=f;put(B);x.globalAlpha=1}}
-const K=$('#k'),K2=$('#k2'),GE=$('.ge');let gryaz=1;
-function razm(){const d=Math.min(devicePixelRatio||1,wide()?1.5:2);for(const c of[K,K2]){const r=c.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}}gruz();gryaz=1}
+const K=$('#k'),K2=$('#k2'),GE=$('.ge'),LI=$('.li');let gryaz=1;
+function razm(){const d=Math.min(devicePixelRatio||1,2);for(const c of[K,K2]){const r=c.getBoundingClientRect(),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}}gruz();gryaz=1}
 // hero state
 const S={p:0,cel:0,ug:0,v:0,tyan:0,faza:-1,ug2:0,idet:0,hod:0};
 const KON=.86; // past this share of the scroll the tooth is whole and spins under a finger
@@ -22,7 +25,7 @@ let x0=0,t0=0;
 K.addEventListener('pointerdown',e=>{if(S.p<KON)return;S.tyan=1;x0=e.clientX;t0=e.timeStamp;S.v=0;K.setPointerCapture(e.pointerId)});
 K.addEventListener('pointermove',e=>{if(!S.tyan)return;const d=(e.clientX-x0)/innerWidth*(wide()?52:30);x0=e.clientX;S.ug+=d;S.v=S.v*.6+d*.4;gryaz=1});
 for(const n of['pointerup','pointercancel'])K.addEventListener(n,()=>{S.tyan=0});
-function shag(){const r=GE.getBoundingClientRect(),max=GE.offsetHeight-innerHeight;S.cel=cl(-r.top/max);const d=S.cel-S.p;if(Math.abs(d)>.0002){S.p=TIHO?S.cel:S.p+d*.16;gryaz=1}
+let tp=performance.now();function shag(){const nn=performance.now(),dq=Math.min(.05,(nn-tp)/1000);tp=nn;const r=GE.getBoundingClientRect(),max=GE.offsetHeight-LI.offsetHeight;S.cel=cl(-r.top/max);const d=S.cel-S.p;if(Math.abs(d)>.0002){S.p=TIHO?S.cel:S.p+d*(1-Math.exp(-dq*10.5));gryaz=1}
  if(!S.tyan){if(S.p<KON-.01&&S.ug){let q=((S.ug%NV)+NV)%NV;if(q>NV/2)q-=NV;S.ug=Math.abs(q)<.3?0:q*.86;S.v=0;gryaz=1}else if(Math.abs(S.v)>.004){S.ug+=S.v;S.v*=.955;gryaz=1}else if(S.ug%1&&S.p>=KON){const c=Math.round(S.ug);S.ug=Math.abs(c-S.ug)<.01?c:S.ug+(c-S.ug)*.12;gryaz=1}}
  if(gryaz&&r.bottom>-50){geroi()}
  uprav();shapka();gryaz=0;requestAnimationFrame(shag)}
