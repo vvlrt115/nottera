@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Sunrise, a mountain café</title>
+<meta name="description" content="A café on a terrace above the clouds. Choose your coffee, lift the sun to the time you want and take your ticket to the sunrise.">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="64x64">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nottera">
+<meta property="og:title" content="Sunrise, a mountain café">
+<meta property="og:description" content="A café on a terrace above the clouds: lift the sun to pick your table time. A website concept by Nottera studio.">
+<meta property="og:url" content="https://vvlrt115.github.io/nottera/sunrise/">
+<meta property="og:image" content="https://vvlrt115.github.io/nottera/sunrise/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"></head><body>
+<a class="skip" href="#bron" data-t="skip">Skip to booking</a>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas></canvas></div>
+<nav aria-label="Main"><a class="logo" href="#top" data-t="logo">Sunrise</a>
+<div class="links"><a href="#menu" data-t="nMenu">Menu</a><a href="#doroga" data-t="nWay">Getting here</a><a href="#bron" data-t="nBook">Booking</a></div>
+<div class="right"><span class="clock"><svg width="26" height="16" aria-hidden="true"><path d="M1 12.5h24" /><clipPath id="cc"><path d="M0 0h26v12H0z"/></clipPath><circle cx="13" cy="20" r="5.2" clip-path="url(#cc)"/></svg><time>5:40</time></span></div></nav>
+<main>
+<section class="hero" id="top"><div class="pin"><div class="ttl"><h1 data-t="h1">Coffee at sunrise</h1></div>
+<a class="btn sunny" href="#bron" data-t="cta">Book a table</a>
+<p class="foot l" data-t="lead">A terrace above the clouds, ninety minutes from Tashkent</p><p class="foot r" id="today">Sunrise today at 7:40</p></div></section>
+<section class="menu" id="menu"><div class="pin"><div class="side"><h2 data-t="mH">What shall we brew?</h2><h3 data-t="mWith">With your coffee</h3><ul class="food"></ul><p class="cart" aria-live="polite"></p></div><div class="cards"></div></div></section>
+<section class="bron" id="bron"><div class="pin"><div class="ttl2"><h2 id="stol">Table at 7:40</h2><p id="faza">The sun clears the ridge</p></div>
+<div class="arc"><svg aria-hidden="true"><path class="way0"/><path class="way1"/></svg><div class="ticks"></div><button class="sol" role="slider" aria-valuemin="0" aria-valuemax="4" aria-valuenow="2"><span class="tm">7:40</span><span class="disc"></span></button><span class="hint" data-t="hint">Drag the sun</span></div>
+<div class="bar"><div class="days" role="group"></div><div class="who"><button data-g="-1" aria-label="−1">−</button><span></span><button data-g="1" aria-label="+1">+</button></div><button class="btn sunny" id="go" data-t="book">Book</button></div></div></section>
+<section class="doroga" id="doroga"><img src="img/karta.jpg" alt="" class="kr"><svg class="route" aria-hidden="true"><path class="g"/><path class="r"/><circle r="6"/></svg><div class="txt"><h2 id="vyezd">Leave at 5:50</h2><p id="vyezd2"></p><a class="btn ghost" id="kart" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Tashkent&destination=41.5550,70.0180" data-t="route">Get directions</a></div><div class="stops"></div>
+<p class="info" data-t="hours">We open two hours before sunrise and close at 2&nbsp;pm. Blankets are on us.</p><small data-t="demo">Sunrise is a fictional café. A concept by NOTTERA studio.</small></section>
+</main>
+<div class="veil"></div><div class="ticket" role="dialog" aria-modal="true" aria-labelledby="tkH" hidden><div class="tk"><div class="ph"><img src="img/gost.jpg" alt=""><button class="x" aria-label="Close">×</button><h2 id="tkH" data-t="tk">Sunrise ticket</h2></div><div class="cut"></div><div class="bd"><div class="big"><b id="tkT">7:40</b><span id="tkD">Monday, December 28</span></div><dl></dl><label><span data-t="name">Name on the booking</span><input type="text" autocomplete="given-name" maxlength="40"></label><div class="act"><a class="btn sunny" id="tg" target="_blank" rel="noopener" href="#"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true"><path d="M19 1L1 8l5.4 2L15 4.2 8.3 11v5l3-3.2 4.2 3L19 1z" fill="currentColor"/></svg><span data-t="send">Send to Telegram</span></a><button class="btn line" id="cp" data-t="copy">Copy</button></div><small data-t="fake">This is a demo. Your booking isn't sent anywhere.</small></div></div></div>
+<script src="light.js"></script><script src="app.js"></script></body></html>
