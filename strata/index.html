@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Strata, a particle film for a 32:9 LED wall by Nottera</title>
+<meta name="description" content="A 13-second seamless loop: 4.6 million grains of colored sand gather into a Triceratops and fall back into dunes.">
+<meta property="og:title" content="Strata, a particle film for a 32:9 LED wall">
+<meta property="og:image" content="https://vvlrt115.github.io/nottera/strata/frame-roar.jpg">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root{--night:#13232c;--night2:#1b303b;--bone:#efe4cd;--sage:#9db3a4;--rust:#d9653b}
+*{box-sizing:border-box;margin:0}
+html{background:var(--night);color:var(--bone);font:400 1.0625rem/1.6 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wall{position:relative;overflow-x:auto;overflow-y:hidden;background:#0c171d;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wall::-webkit-scrollbar{display:none}
+.wall video{display:block;height:28.125vw;aspect-ratio:32/9;width:auto;max-width:none;background:#0c171d url(poster.jpg) center/cover}
+.ctl{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;padding:16px clamp(20px,5vw,80px)}
+button{font:inherit;font-weight:600;min-height:48px;padding:0 22px;border:1.5px solid var(--bone);border-radius:3px;background:transparent;color:var(--bone);cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--bone);color:var(--night)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.ctl p{color:var(--sage)}.hint{display:none}
+main{grid-template-columns:minmax(0,1fr);padding:clamp(28px,5vw,72px) clamp(20px,5vw,80px) 72px;display:grid;gap:clamp(48px,7vw,104px)}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,6vw,96px);align-items:start}
+h1{font-size:clamp(3.25rem,1.5rem + 8vw,8.5rem);line-height:.92;font-weight:700;letter-spacing:-.045em}
+.intro p{max-width:56ch}.intro p+p{margin-top:1em}
+h2{font-size:clamp(1.375rem,1.1rem + 1vw,2rem);line-height:1.2;font-weight:600;letter-spacing:-.015em;margin-bottom:20px}
+figure{margin:0}figure+figure{margin-top:clamp(28px,4vw,56px)}
+img{display:block;width:100%;height:auto;background:var(--night2)}
+figcaption{margin-top:12px;max-width:62ch;color:var(--sage)}
+dl{display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,60ch);gap:14px 32px}
+dt{font-weight:600}dd{margin:0}
+a{color:inherit;text-underline-offset:3px}
+.pan{overflow-x:auto;scrollbar-width:none}.pan::-webkit-scrollbar{display:none}
+@media(max-width:760px){.wall video{height:max(28.125vw,min(46svh,420px))}.intro{grid-template-columns:1fr}.hint{display:block}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:16px}.pan img{width:auto;height:240px;max-width:none}}
+</style>
+</head>
+<body>
+<div class="wall" id="w" tabindex="0" role="region" aria-label="The film, 32 by 9"><video id="v" muted loop playsinline preload="none" poster="poster.jpg" width="2560" height="720"></video></div>
+<div class="ctl"><button id="s" type="button">Play with sound</button><p id="st" role="status">Loading the film</p><p class="hint">Swipe along the wall to see all of it.</p></div>
+<main>
+<section class="intro"><h1>Strata</h1><div>
+<p>A 13-second loop for a 32:9 LED wall. Colored sand lies in layers, the way rock does. The layers lift, 4.6 million grains find their places and a Triceratops is lying in the desert. It raises its head, roars, and the wind takes it apart from the skull down.</p>
+<p>The last frame meets the first, so the wall never cuts.</p></div></section>
+<section><h2>Styleframes</h2>
+<figure><div class="pan"><img src="frame-strata.jpg" width="3840" height="1080" alt="Dunes in bands of rust, bone, sage and slate under a dark teal sky" loading="lazy"></div><figcaption>Rest. The bands are painted by the terrain itself, so they bend when the dunes move.</figcaption></figure>
+<figure><div class="pan"><img src="frame-roar.jpg" width="3840" height="1080" alt="A Triceratops skeleton made of sand lifts its head and roars, casting a long shadow" loading="lazy"></div><figcaption>Roar. Low light from behind keeps the horns bright and gives the wall one long shadow to read from across the room.</figcaption></figure>
+<figure><div class="pan"><img src="frame-wind.jpg" width="3840" height="1080" alt="The skull breaks into streaks of sand blown to the right while the ribs still stand" loading="lazy"></div><figcaption>Release. The skull goes first and the tail last, over a second and a half.</figcaption></figure></section>
+<section><h2>On the wall</h2><figure><img src="on-the-wall.jpg" width="1920" height="1080" alt="The film on a 12 meter LED wall in a dark gallery with a bench in front of it" loading="lazy"><figcaption>A render of the roar on a 12.2 by 3.4 meter screen. The skeleton is close to life size here.</figcaption></figure></section>
+<section><h2>How it was made</h2><dl>
+<dt>My part</dt><dd>Concept, styleframes, particle system, animation, lighting, compositing and sound.</dd>
+<dt>Source material</dt><dd>The skeleton is a Smithsonian 3D scan, released as CC0. The roar is mixed from a National Park Service bison recording in the public domain.</dd>
+<dt>Tools</dt><dd>Blender for the rig, Python for the particles and a small renderer written for this film. I use AI tools to write code. No image here was generated.</dd>
+<dt>Format</dt><dd>2560 by 720, 30 frames per second, 390 frames. The frame size is one number in the scene, so another wall means a new render, not a crop.</dd>
+<dt>Status</dt><dd>A studio concept by Nottera, not a client project.</dd></dl></section>
+<p><a href="mailto:obidkhujaevj@gmail.com">obidkhujaevj@gmail.com</a>, Jahondor Obidkhujaev, Tashkent</p>
+</main>
+<script>
+const PARTS=4,v=document.getElementById('v'),w=document.getElementById('w'),s=document.getElementById('s'),st=document.getElementById('st');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mid=()=>{document.querySelectorAll('.wall,.pan').forEach(e=>{e.scrollLeft=(e.scrollWidth-e.clientWidth)*.44})};mid();addEventListener('load',mid);
+(async()=>{try{let n=0;const b=await Promise.all(Array.from({length:PARTS},(_,i)=>fetch('film/part-'+(i+1)+'.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>{n++;st.textContent='Loading the film, '+Math.round(n/PARTS*100)+'%';return a})));
+v.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));if(!still)await v.play().catch(()=>{});st.textContent='13 seconds, seamless loop'}catch(e){st.textContent='The film did not load. Refresh the page to try again.'}})();
+s.addEventListener('click',()=>{if(v.muted||v.paused){v.muted=false;v.currentTime=0;v.play();s.textContent='Mute'}else{v.muted=true;s.textContent='Play with sound'}});
+</script>
+</body>
+</html>
