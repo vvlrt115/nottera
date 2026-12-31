@@ -1,54 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ladera Sur, a product film and a 169 KB web model by Nottera</title>
-<meta name="description" content="One olive oil bottle made twice: a six-second loop for social and a light 3D model for the web.">
-<meta property="og:title" content="Ladera Sur, a product film and a 169 KB web model">
-<meta property="og:image" content="https://vvlrt115.github.io/nottera/ladera-sur/still.jpg">
-<link rel="icon" href="../favicon.svg">
-<script>self.ModelViewerElement={dracoDecoderLocation:new URL("../samples/triceratops/lib/",location.href).href}</script>
-<script type="module" src="../samples/triceratops/lib/model-viewer.min.js"></script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ladera Sur, extra virgin olive oil</title>
+<meta name="description" content="An olive oil bottle you can turn in the light. Glass and oil are ray traced live in the browser. A concept by Nottera studio.">
+<meta property="og:title" content="Ladera Sur, extra virgin olive oil"><meta property="og:description" content="An olive oil bottle you can turn in the light. A concept by Nottera studio."><meta property="og:type" content="website"><meta property="og:url" content="https://vvlrt115.github.io/nottera/ladera-sur/"><meta property="og:image" content="https://vvlrt115.github.io/nottera/ladera-sur/og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#59692f">
+<link rel="icon" href="../favicon.svg"><link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:400 700;font-stretch:78% 100%;font-display:swap}
-:root{--plaster:#c7c0b5;--ink:#1c2918;--olive:#3c4a28}
-*{box-sizing:border-box;margin:0}
-html{background:var(--plaster);color:var(--ink);font:400 1.0625rem/1.55 Bricolage,"Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
-body{max-width:1480px;margin:auto;padding:clamp(20px,3vw,44px) max(20px,3.4vw) 64px}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(16px,2.4vw,40px);align-items:end;margin-bottom:clamp(20px,2.6vw,36px)}
-h1{font-size:clamp(3rem,1.2rem + 7.6vw,8rem);font-weight:700;font-stretch:78%;line-height:.88;letter-spacing:-.03em}
-header p{max-width:40ch;font-size:clamp(1.0625rem,1rem + .4vw,1.375rem);line-height:1.4}
-.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px)}
-figure{margin:0}
-video,model-viewer{display:block;width:100%;aspect-ratio:4/5;height:auto;background:var(--plaster)}
-video{background:var(--olive) url(still.jpg) center/cover}
-model-viewer{--poster-color:transparent;--progress-bar-color:var(--ink);--progress-bar-height:3px;outline-offset:3px}
-figcaption{margin-top:14px;max-width:46ch}figcaption b{font-weight:700}
-section{margin-top:clamp(56px,8vw,112px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(16px,2.4vw,40px)}
-h2{font-size:clamp(1.75rem,1.2rem + 1.8vw,3rem);line-height:1.02;font-weight:700;font-stretch:82%;letter-spacing:-.02em;max-width:14ch;text-wrap:balance}
-section p{max-width:54ch}section p+p{margin-top:1em}
-dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;max-width:54ch}
-a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-footer{margin-top:clamp(48px,6vw,88px)}
-@media(max-width:720px){header,.pair,section{grid-template-columns:minmax(0,1fr)}.pair{gap:36px}section{gap:16px}}
-</style>
-</head>
-<body>
-<header><h1>Ladera Sur</h1><p>One bottle of olive oil, made twice: a film for social and a model light enough for a product page. The brand is invented.</p></header>
-<main>
-<div class="pair">
-<figure><video id="f" src="ladera-sur.mp4" muted loop playsinline autoplay width="1080" height="1350" poster="still.jpg" aria-label="The bottle and a lemon on plaster while the sun moves"></video><figcaption><b>Film.</b> Six seconds that loop. The sun swings around the bottle, and the gold light on the table goes with it.</figcaption></figure>
-<figure><model-viewer id="v" src="bottle.glb" alt="The Ladera Sur bottle in 3D" camera-controls touch-action="pan-y" interaction-prompt="none" min-camera-orbit="auto 40deg 4m" max-camera-orbit="auto 88deg 9m" camera-orbit="7deg 75deg 6.9m" camera-target="0.32m 0.86m 0.1m" field-of-view="26deg" environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="0"></model-viewer><figcaption><b>Model.</b> Drag it. 169 KB with the label, the table and its light, so it weighs less than the still it came from.</figcaption></figure>
+:root{--ink:#1c2918;--cr:#f0e8d2;--ol:#4c5a27;--go:#e9b43a;--pl:#cfc7b7;--g:clamp(20px,3.4vw,56px);--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html{background:#566430;color:var(--ink);font:400 1.0625rem/1.5 Bricolage,"Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--go);outline-offset:3px;border-radius:3px}
+#c{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity 1s}#c.g{cursor:grabbing}.rd #c{opacity:1}.no #c{display:none}.no{background:#566430 url(still.jpg) center 30%/cover fixed}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:calc(18px + env(safe-area-inset-top)) var(--g) 0;color:var(--cr);pointer-events:none;transition:color .4s}.lt header{color:var(--ink)}header>*{pointer-events:auto}header a{color:inherit;text-decoration:none;line-height:44px}header a:hover{text-decoration:underline;text-underline-offset:5px}header .w{font-weight:700;font-stretch:78%;font-size:26px;letter-spacing:-.01em;margin-right:auto}
+#bk{height:44px;padding:0 18px;border-radius:22px;background:var(--cr);color:var(--ink);font-weight:600;transition:background .3s}#bk.has{background:var(--go)}
+header{transition:color .4s,opacity .3s,visibility 0s}.pap header,.pap #sn{opacity:0!important;pointer-events:none!important;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+main{position:relative;z-index:1;pointer-events:none}#st{height:505vh}
+.x{position:fixed;z-index:2;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s,transform .5s;transform:translateY(14px)}.x.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s .1s,transform 1s .1s var(--e)}.x button,.x a{pointer-events:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.x h2,.pp h2{font-weight:700;font-stretch:78%;font-size:clamp(3rem,1.6rem + 5.1vw,7.2rem);line-height:.88;letter-spacing:-.025em;text-wrap:balance}
+#h{left:var(--g);bottom:calc(30px + env(safe-area-inset-bottom));color:var(--ink)}#h p{font-size:clamp(1.125rem,1rem + .5vw,1.5rem);line-height:1.25;max-width:17em;font-weight:500}#h .bt{margin-top:18px}
+.bt{height:54px;padding:0 26px;border-radius:27px;background:var(--ink);color:var(--cr);font-weight:600;transition:background .25s,transform .25s}.bt:hover{background:var(--ol)}.bt:active{transform:scale(.97)}
+#a,#b,#g{width:min(43vw,660px);top:50%}#a,#g{left:var(--g)}#b{right:var(--g);width:min(31vw,500px)}#b h2{font-size:clamp(3rem,1.2rem + 4vw,5.6rem)}#a{color:var(--cr);translate:0 -50%}#b,#g{color:var(--ink);translate:0 -50%}#g{color:var(--cr)}
+.x p{margin-top:1.1em;font-size:clamp(1.0625rem,1rem + .35vw,1.3rem);line-height:1.45;max-width:27em}
+.qr{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}.qt{display:flex;align-items:center;height:54px;border-radius:27px;background:#f0e8d226;box-shadow:inset 0 0 0 1.5px var(--cr)}.qt button{width:50px;height:54px;font-size:24px;line-height:1}.qt output{min-width:1.6em;text-align:center;font-weight:600;font-size:1.2rem}#g .bt{background:var(--go);color:var(--ink)}#g .bt:hover{background:#f5cb63}
+#sn{position:fixed;z-index:4;right:var(--g);bottom:calc(30px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;color:var(--ink);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}#sn.on{opacity:1;visibility:visible;transition:opacity .8s}#sn label{font-weight:600}
+#sr{appearance:none;-webkit-appearance:none;width:clamp(170px,21vw,300px);height:48px;background:none;cursor:pointer;touch-action:none}#sr::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--ink)}#sr::-moz-range-track{height:3px;border-radius:2px;background:var(--ink)}#sr::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-14.5px;border-radius:50%;background:var(--go);border:0;box-shadow:0 0 0 5px #e9b43a55;transition:box-shadow .2s}#sr:active::-webkit-slider-thumb{box-shadow:0 0 0 11px #e9b43a55}#sr::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--go);border:0;box-shadow:0 0 0 5px #e9b43a55}
+#ms{position:fixed;z-index:9;left:50%;top:calc(76px + env(safe-area-inset-top));transform:translate(-50%,-12px);background:var(--ink);color:var(--cr);padding:13px 22px;border-radius:24px;max-width:calc(100vw - 40px);text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--e)}#ms.on{opacity:1;transform:translate(-50%,0)}
+.pp{position:relative;z-index:6;pointer-events:auto;background:var(--pl);padding:clamp(56px,7vw,112px) var(--g) 0}
+.fi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,80px);align-items:start}.fi .tx{position:sticky;top:clamp(56px,7vw,112px)}.fi video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--ol) url(still.jpg) center/cover;border-radius:4px}.tx p{max-width:33em;margin-top:1.1em;font-size:clamp(1.0625rem,1rem + .25vw,1.25rem)}.tx h2{max-width:7em}
+.wt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);margin-top:clamp(56px,7vw,112px);padding-top:28px;border-top:2px solid var(--ink)}.wt h3{font-size:1.35rem;font-weight:700;line-height:1.15}.wt p{margin-top:.5em;max-width:30em}
+footer{margin:clamp(56px,7vw,112px) calc(var(--g)*-1) 0;padding:clamp(30px,4vw,56px) var(--g) calc(32px + env(safe-area-inset-bottom));background:var(--ink);color:var(--cr);display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between}footer a{color:inherit;text-underline-offset:4px}footer p{max-width:40em}
+@media(max-width:820px){header{gap:16px;padding-top:calc(10px + env(safe-area-inset-top))}header .n{display:none}#h{right:var(--g);bottom:calc(92px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;gap:14px}#h p{font-size:1.0625rem;max-width:11em}#h .bt{margin:0;padding:0 20px;flex:none}
+ #sn{left:var(--g);right:var(--g);bottom:calc(22px + env(safe-area-inset-bottom))}#sr{flex:1;width:auto}#a,#b,#g{width:auto;left:var(--g);right:var(--g);translate:none;top:calc(70px + env(safe-area-inset-top))}.x h2{font-size:clamp(3rem,14.6vw,4.4rem)}#b{color:var(--ink);top:auto;bottom:calc(92px + env(safe-area-inset-bottom))}
+ .fi,.wt{grid-template-columns:minmax(0,1fr)}.fi .tx{order:-1;position:static}}
+@media(max-width:820px) and (max-height:700px){.x h2{font-size:clamp(2.4rem,12.4vw,3.2rem)}.x p{font-size:1rem;line-height:1.35}#h p{font-size:1rem}}
+@media(max-width:380px){.qr{gap:10px;flex-wrap:nowrap;margin-top:20px}.qt,.qt button,#g .bt{height:48px}.qt button{width:38px}#g .bt{padding:0 16px;font-size:1rem;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="A bottle of olive oil and a lemon on plaster, in sunlight. Drag to turn the bottle."></canvas>
+<header><a class="w" href="#h" data-to="0">Ladera Sur</a><a class="n" href="#a" data-to="1">The oil</a><a class="n" href="#f" data-to="fm">The film</a><button id="bk"><span id="bn">Basket</span></button></header>
+<main><div id="st">
+<section class="x" id="h"><h1 class="vh">Ladera Sur, extra virgin olive oil</h1><p>Extra virgin olive oil from the south slope. 350 ml, €24</p><button class="bt" id="a0">Add to basket</button></section>
+<section class="x" id="a"><h2>Green in the grove, gold in the glass</h2><p>Arbequina olives, picked early and pressed cold the same night. Mild, a little grassy, peppery at the end.</p></section>
+<section class="x" id="b"><h2>Move the sun</h2><p>The gold on the table is real light. 670 million photons were traced through this glass and this oil to draw it.</p></section>
+<section class="x" id="g"><h2>Good on bread. Better on everything</h2><div class="qr"><div class="qt"><button id="mi" aria-label="One less">−</button><output id="q">1</output><button id="pl" aria-label="One more">+</button></div><button class="bt" id="ad">Add to basket, €24</button></div></section>
 </div>
-<section><h2>The light is calculated</h2><div><p>Glass and oil bend sunlight into the bright shape on the table. It isn't painted. For every position of the sun, nine million rays are traced. The ones that hit the bottle bend, lose some blue in the oil and land where physics puts them.</p><p>The web model carries one of those positions as a texture, which is why it can look like this and stay small.</p></div></section>
-<section><h2>Made by one studio</h2><dl>
-<div><dt>My part</dt><dd>Name, label, bottle, light, animation and the web version.</dd></div>
-<div><dt>Tools</dt><dd>Blender, Python and glTF. I use AI tools to write code. No image here was generated.</dd></div>
-<div><dt>Stock</dt><dd>The lemon and the plaster are CC0 assets from Poly Haven. The typeface is Bricolage Grotesque.</dd></div>
-<div><dt>Status</dt><dd>A studio concept by Nottera, not a client project.</dd></div></dl></section>
-</main>
-<footer><p><a href="mailto:obidkhujaevj@gmail.com">obidkhujaevj@gmail.com</a>, Jahondor Obidkhujaev, Tashkent</p></footer>
-<script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const f=document.getElementById('f');f.removeAttribute('autoplay');f.pause();f.controls=true}</script>
-</body>
-</html>
+<div class="pp" id="fm"><div class="fi"><video id="f" src="ladera-sur.mp4" muted loop playsinline preload="metadata" width="1080" height="1350" poster="still.jpg" aria-label="The bottle and the lemon while the sun moves around them"></video><div class="tx"><h2>The same bottle, as a film</h2><p>Six seconds that loop, for social. The sun swings around the bottle and the gold on the table goes with it.</p><p>The page above runs the same scene live. Turn the bottle, move the sun, and when you stop, the picture keeps getting sharper.</p></div></div>
+<div class="wt"><div><h3>Real glass</h3><p>Every pixel of the bottle is ray traced in the browser: in through the glass, across the oil and out again. That is why the letters on the wall bend.</p></div><div><h3>Light to load</h3><p>The whole scene, with the lemon, the label and the light, is about 0.7 MB. No video, no pictures of the bottle.</p></div><div><h3>Who made what</h3><p>Name, label, bottle, light, film and page are ours. The lemon and the plaster are free stock from Poly Haven. AI tools helped write the code.</p></div></div>
+<footer><p>The brand is invented. A concept by Nottera studio, not client work.</p><p><a href="mailto:obidkhujaevj@gmail.com">obidkhujaevj@gmail.com</a></p></footer></div></main>
+<div id="sn"><label for="sr">Sun</label><input id="sr" type="range" min="0" max="1" step="0.002" value="0.66" aria-label="Move the sun"></div><div id="ms" role="status"></div>
+<script type="module" src="app.js?v=2"></script></body></html>
