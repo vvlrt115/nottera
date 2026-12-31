@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Triceratops wake-up, a 3D animation by Nottera</title>
+<meta name="description" content="A museum scan of a Triceratops skeleton, rigged to lift its head and roar. Turn it with your finger.">
+<link rel="icon" href="../../favicon.svg">
+<script>self.ModelViewerElement={dracoDecoderLocation:new URL("lib/",location.href).href}</script>
+<script type="module" src="lib/model-viewer.min.js"></script>
+<style>
+:root{--plaster:#c3cbc7;--umber:#2b211b;--rust:#8f441c}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--plaster);color:var(--umber);font:400 1rem/1.5 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;overflow:hidden}
+model-viewer{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(#d6dcd9 0 42%,#b3bcb8 74%,#a5afab);--poster-color:transparent;--progress-bar-color:var(--rust);--progress-bar-height:3px}
+.top{position:absolute;left:max(20px,env(safe-area-inset-left));right:20px;top:max(18px,env(safe-area-inset-top));pointer-events:none}
+h1{font-size:clamp(1.5rem,1rem + 2.2vw,2.5rem);line-height:1.1;font-weight:600;letter-spacing:-.015em;max-width:18ch;text-wrap:balance}
+.top p{margin-top:.5rem;max-width:34ch}
+.bar{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom));padding:0 20px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+button{font:inherit;font-weight:600;font-size:1.0625rem;min-height:52px;padding:0 26px;border:0;border-radius:4px;background:var(--rust);color:#fff;cursor:pointer;touch-action:manipulation}
+button:hover{background:#76370f}button:focus-visible,a:focus-visible{outline:3px solid var(--umber);outline-offset:3px}
+button[disabled]{background:#6d706c;cursor:default}
+.src{font-size:.875rem;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+@media(max-width:560px){.bar{flex-direction:column;align-items:stretch}.src{font-size:.8125rem}}
+</style>
+</head>
+<body>
+<model-viewer id="v" src="triceratops-roar.glb" alt="Triceratops skeleton lying on its side with its head on the floor" camera-controls touch-action="none" min-camera-orbit="auto 25deg 3m" max-camera-orbit="auto 89deg 13m" field-of-view="34deg" shadow-intensity="1.1" shadow-softness=".7" exposure="1.05" tone-mapping="aces" environment-image="neutral" animation-name="Roar" interaction-prompt="none"></model-viewer>
+<div class="top"><h1>Wake the Triceratops</h1><p>Drag to look around it. It roars, so mind your volume.</p></div>
+<div class="bar"><button id="b" disabled>Loading the skeleton</button>
+<p class="src">Skeleton: Smithsonian 3D scan, CC0. Roar: mixed from a National Park Service bison recording. Rig, animation and sound mix: Nottera, studio concept. <a href="../../films/triceratops-wake-up.mp4">Watch the video</a></p></div>
+<script>
+const v=document.getElementById('v'),b=document.getElementById('b'),a=new Audio('roar.m4a');a.preload='auto';
+const tall=matchMedia('(orientation:portrait)'),aim=()=>{v.cameraOrbit=tall.matches?'-24deg 73deg 7.7m':'-65deg 76deg 7.4m';v.cameraTarget=tall.matches?'-0.35m 0.85m 0.9m':'-0.3m 0.75m 0.7m'};aim();tall.addEventListener('change',aim);
+let up=false,busy=false;
+v.addEventListener('load',()=>{v.currentTime=0;v.pause();b.disabled=false;b.textContent='Wake it up'});
+v.addEventListener('error',()=>{b.textContent='The 3D model did not load. Refresh the page'});
+v.addEventListener('finished',()=>{busy=false;up=true;b.disabled=false;b.textContent='Lay it back down'});
+b.addEventListener('click',()=>{
+  if(busy)return;
+  if(up){a.pause();v.pause();v.currentTime=0;up=false;b.textContent='Wake it up';return}
+  busy=true;b.disabled=true;b.textContent='Listen';a.currentTime=0;a.play().catch(()=>{});v.currentTime=0;v.play({repetitions:1});
+});
+</script>
+</body>
+</html>
