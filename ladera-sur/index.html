@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ladera Sur, a product film and a 169 KB web model by Nottera</title>
+<meta name="description" content="One olive oil bottle made twice: a six-second loop for social and a light 3D model for the web.">
+<meta property="og:title" content="Ladera Sur, a product film and a 169 KB web model">
+<meta property="og:image" content="https://vvlrt115.github.io/nottera/ladera-sur/still.jpg">
+<link rel="icon" href="../favicon.svg">
+<script>self.ModelViewerElement={dracoDecoderLocation:new URL("../samples/triceratops/lib/",location.href).href}</script>
+<script type="module" src="../samples/triceratops/lib/model-viewer.min.js"></script>
+<style>
+@font-face{font-family:Bricolage;src:url(bricolage.woff2) format("woff2");font-weight:400 700;font-stretch:78% 100%;font-display:swap}
+:root{--plaster:#c7c0b5;--ink:#1c2918;--olive:#3c4a28}
+*{box-sizing:border-box;margin:0}
+html{background:var(--plaster);color:var(--ink);font:400 1.0625rem/1.55 Bricolage,"Avenir Next","Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{max-width:1480px;margin:auto;padding:clamp(20px,3vw,44px) max(20px,3.4vw) 64px}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px clamp(16px,2.4vw,40px);align-items:end;margin-bottom:clamp(20px,2.6vw,36px)}
+h1{font-size:clamp(3rem,1.2rem + 7.6vw,8rem);font-weight:700;font-stretch:78%;line-height:.88;letter-spacing:-.03em}
+header p{max-width:40ch;font-size:clamp(1.0625rem,1rem + .4vw,1.375rem);line-height:1.4}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,40px)}
+figure{margin:0}
+video,model-viewer{display:block;width:100%;aspect-ratio:4/5;height:auto;background:var(--plaster)}
+video{background:var(--olive) url(still.jpg) center/cover}
+model-viewer{--poster-color:transparent;--progress-bar-color:var(--ink);--progress-bar-height:3px;outline-offset:3px}
+figcaption{margin-top:14px;max-width:46ch}figcaption b{font-weight:700}
+section{margin-top:clamp(56px,8vw,112px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(16px,2.4vw,40px)}
+h2{font-size:clamp(1.75rem,1.2rem + 1.8vw,3rem);line-height:1.02;font-weight:700;font-stretch:82%;letter-spacing:-.02em;max-width:14ch;text-wrap:balance}
+section p{max-width:54ch}section p+p{margin-top:1em}
+dl{display:grid;gap:14px}dt{font-weight:700}dd{margin:0;max-width:54ch}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+footer{margin-top:clamp(48px,6vw,88px)}
+@media(max-width:720px){header,.pair,section{grid-template-columns:minmax(0,1fr)}.pair{gap:36px}section{gap:16px}}
+</style>
+</head>
+<body>
+<header><h1>Ladera Sur</h1><p>One bottle of olive oil, made twice: a film for social and a model light enough for a product page. The brand is invented.</p></header>
+<main>
+<div class="pair">
+<figure><video id="f" src="ladera-sur.mp4" muted loop playsinline autoplay width="1080" height="1350" poster="still.jpg" aria-label="The bottle and a lemon on plaster while the sun moves"></video><figcaption><b>Film.</b> Six seconds that loop. The sun swings around the bottle, and the gold light on the table goes with it.</figcaption></figure>
+<figure><model-viewer id="v" src="bottle.glb" alt="The Ladera Sur bottle in 3D" camera-controls touch-action="pan-y" interaction-prompt="none" min-camera-orbit="auto 40deg 4m" max-camera-orbit="auto 88deg 9m" camera-orbit="7deg 75deg 6.9m" camera-target="0.32m 0.86m 0.1m" field-of-view="26deg" environment-image="neutral" tone-mapping="neutral" exposure="1.05" shadow-intensity="0"></model-viewer><figcaption><b>Model.</b> Drag it. 169 KB with the label, the table and its light, so it weighs less than the still it came from.</figcaption></figure>
+</div>
+<section><h2>The light is calculated</h2><div><p>Glass and oil bend sunlight into the bright shape on the table. It isn't painted. For every position of the sun, nine million rays are traced. The ones that hit the bottle bend, lose some blue in the oil and land where physics puts them.</p><p>The web model carries one of those positions as a texture, which is why it can look like this and stay small.</p></div></section>
+<section><h2>Made by one studio</h2><dl>
+<div><dt>My part</dt><dd>Name, label, bottle, light, animation and the web version.</dd></div>
+<div><dt>Tools</dt><dd>Blender, Python and glTF. I use AI tools to write code. No image here was generated.</dd></div>
+<div><dt>Stock</dt><dd>The lemon and the plaster are CC0 assets from Poly Haven. The typeface is Bricolage Grotesque.</dd></div>
+<div><dt>Status</dt><dd>A studio concept by Nottera, not a client project.</dd></div></dl></section>
+</main>
+<footer><p><a href="mailto:obidkhujaevj@gmail.com">obidkhujaevj@gmail.com</a>, Jahondor Obidkhujaev, Tashkent</p></footer>
+<script>if(matchMedia('(prefers-reduced-motion:reduce)').matches){const f=document.getElementById('f');f.removeAttribute('autoplay');f.pause();f.controls=true}</script>
+</body>
+</html>
