@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Five places from one album</title><meta name="theme-color" content="#000">
+<meta name="description" content="A 15-second vertical loop: the same 2.9 million points of light travel through a tunnel, an electricity factory, a hand, mountains and a city.">
+<meta property="og:title" content="Five places from one album"><meta property="og:image" content="https://vvlrt115.github.io/nottera/five-places/poster.jpg">
+<style>
+@font-face{font-family:Familjen;font-weight:400;src:url(familjen-grotesk-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;font-weight:600;src:url(familjen-grotesk-latin-600-normal.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;margin:0}body{background:#000;color:#f6dfe8;font:400 18px/1.5 Familjen,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:clamp(32px,6vw,96px)}
+.film{position:sticky;top:0;height:100svh;aspect-ratio:9/16;background:#000 url(poster.jpg) center/cover}video{display:block;width:100%;height:100%;object-fit:cover}
+.txt{padding:clamp(24px,5vw,64px) 0 clamp(24px,4vw,56px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:flex-end;gap:28px;max-width:640px}
+h1{font-size:clamp(40px,5.4vw,76px);line-height:1;font-weight:600;letter-spacing:-.025em;color:#fff}
+ol{list-style:none;padding:0;display:flex;flex-direction:column;align-items:flex-start}
+button{font:400 clamp(22px,2.2vw,30px)/1.2 Familjen,system-ui,sans-serif;color:#a98a9c;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-align:left}button:hover{color:#fff}button[aria-current=true]{color:#ff6fb5}
+:focus-visible{outline:2px solid #ff6fb5;outline-offset:4px}small{font-size:15px;color:#b79fac;display:block;max-width:56ch}#st{min-height:1.5em}
+@media(max-width:820px){main{display:flex;flex-direction:column}.film{order:-1;position:static;width:100%;height:auto}.txt{padding:28px 20px 48px;gap:20px}}
+</style></head><body><main>
+<div class="txt"><h1>Five places from one album</h1>
+<p>One paragraph from a musician named five places. The same 2.9 million points of light travel through all of them.</p>
+<ol><li><button data-t="1.1">Tunnels</button></li><li><button data-t="4">Metallic electricity factories</button></li><li><button data-t="6.9">Human memory</button></li><li><button data-t="9.9">Mountain soaring</button></li><li><button data-t="12.9">City reflections</button></li></ol>
+<p id="st" role="status">Loading the film</p>
+<small>A concept by Nottera, made in reply to an open call and not commissioned. The hand is a 19th-century life cast from the studio of Hiram Powers, Smithsonian American Art Museum, CC0. AI tools helped write the code that draws the film.</small></div>
+<div class="film"><video muted loop playsinline preload="auto" aria-label="Points of light form a tunnel, coils with lightning, a reaching hand, mountains and a city over water"></video></div></main>
+<script>
+const PARTS=6,v=document.querySelector('video'),st=document.querySelector('#st'),B=[...document.querySelectorAll('button')],still=matchMedia('(prefers-reduced-motion: reduce)').matches,E=[2.9,5.9,8.9,11.9,14.9];
+let go=null;B.forEach(b=>b.onclick=()=>{go=+b.dataset.t;if(v.readyState){v.currentTime=go;if(!still)v.play().catch(()=>{})}if(innerWidth<=820)document.querySelector('.film').scrollIntoView({behavior:still?'auto':'smooth'})});
+(function tick(){const k=E.findIndex(e=>v.currentTime<e);B.forEach((b,i)=>b.setAttribute('aria-current',v.readyState>1&&i===(k<0?0:k)));requestAnimationFrame(tick)})();
+(async()=>{try{let n=0;const b=await Promise.all(Array.from({length:PARTS},(_,i)=>fetch('film/part-'+(i+1)+'.bin').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>{n++;st.textContent='Loading the film, '+Math.round(n/PARTS*100)+'%';return a})));
+v.src=URL.createObjectURL(new Blob(b,{type:'video/mp4'}));if(still)v.controls=true;else await v.play().catch(()=>{v.controls=true});st.textContent='15 seconds, loops without a cut. Silent, so the track can go on top.'}catch(e){st.textContent='The film did not load. Refresh the page to try again.'}})();
+</script></body></html>
